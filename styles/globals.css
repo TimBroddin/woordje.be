@@ -89,6 +89,8 @@
   --keyboard-key-bg: #e6e2ec;
   --keyboard-key-bg-hover: #dbd6e3;
   --keyboard-key-text: #1a1625;
+  --keyboard-key-bad-bg: var(--color-bad);
+  --keyboard-key-bad-text: #ffffff;
 
   /* Elevation is quiet: cards use borders, only overlays get a real shadow */
   --shadow-soft: 0 1px 2px rgba(26, 22, 37, 0.06);
@@ -141,6 +143,9 @@
   --keyboard-key-bg: #3a3546;
   --keyboard-key-bg-hover: #464053;
   --keyboard-key-text: #f3f1f6;
+  /* Absent letters must recede: --color-bad equals the unused key colour here */
+  --keyboard-key-bad-bg: #1c1922;
+  --keyboard-key-bad-text: #6f6880;
 
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-soft-sm: 0 1px 1px rgba(0, 0, 0, 0.25);
@@ -279,7 +284,8 @@ a {
 }
 
 .keyboard-key.bad {
-  background: var(--color-bad);
+  background: var(--keyboard-key-bad-bg);
+  color: var(--keyboard-key-bad-text);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
