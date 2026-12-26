@@ -2,7 +2,9 @@
 
 import NextLink from "next/link";
 import { useTheme } from "next-themes";
-import { Archive, ChevronRight, RefreshCw, Users } from "lucide-react";
+import copy from "copy-text-to-clipboard";
+import { Archive, ChevronRight, Copy, RefreshCw, Users } from "lucide-react";
+import toast from "react-hot-toast";
 import { cn } from "@/lib/utils";
 import { useAnalytics } from "@/lib/analytics";
 import { useTranslations } from "@/lib/i18n/use-translations";
@@ -30,6 +32,8 @@ const List = ({ children }) => (
     {children}
   </div>
 );
+
+const sshCommand = "ssh ssh.woordje.be";
 
 const rowClass = "flex items-center gap-3 px-4 py-3 min-h-14";
 
@@ -182,9 +186,20 @@ const Footer = ({ gameId, wordLength: propWordLength }) => {
         </p>
         <p>
           Nerd? 🤓 Speel in je terminal:{" "}
-          <code className="px-1.5 py-0.5 bg-[var(--muted)] rounded-md font-mono text-xs font-bold text-[var(--foreground)] whitespace-nowrap select-all">
-            ssh ssh.woordje.be
-          </code>
+          <span className="inline-flex items-center align-middle rounded-md bg-[var(--muted)] text-[var(--foreground)]">
+            <code className="pl-1.5 font-mono text-xs font-bold whitespace-nowrap select-all">{sshCommand}</code>
+            <button
+              type="button"
+              aria-label="Kopieer het commando"
+              className="size-7 inline-flex items-center justify-center rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+              onClick={() => {
+                if (copy(sshCommand)) toast.success("Commando gekopieerd", { id: "clipboard" });
+                else toast.error("Kopiëren lukte niet", { id: "clipboard" });
+              }}
+            >
+              <Copy className="size-3.5" aria-hidden="true" />
+            </button>
+          </span>
         </p>
       </div>
     </footer>
