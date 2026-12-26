@@ -1,0 +1,27 @@
+services:
+  woordje-ssh:
+    image: woordje-ssh:local
+    container_name: woordje-ssh
+    restart: unless-stopped
+    ports:
+      - "${WOORDJE_PORT:-2222}:2222" # deploy.sh puts it in .env
+    volumes:
+      - ./data:/data # host key, players and visitor counter
+    # Strangers connect to this, and the machine has other jobs
+    user: "52222:52222" # nobody's account, also outside the container
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json # only what the game needs; no outgoing connections
+    cpus: 1.5
+    pids_limit: 128
+    # Memory: a full house needs up to 500 MB. Raspberry Pi OS ignores mem_limit,
+    # so the hard stop is a ulimit; past it only the game crashes and restarts.
+    environment:
+      GOMEMLIMIT: 512MiB
+    ulimits:
+      data: 805306368 # 768 MiB
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: "2" }
