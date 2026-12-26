@@ -65,3 +65,31 @@ The "x spelers online" number, the list of open rooms and the high scores live i
 finished round's scores (a point per opponent beaten; rounds only count when at least
 two people guessed). The multiplayer page polls `GET /lobby` every 10 seconds and loads
 `GET /leaderboard` once. Players are identified by a hash of their browser's secret token.
+
+## SSH
+
+[`ssh/`](ssh) is Woordje for the terminal: a small Go server that shows a game to
+everyone who connects with `ssh`. Same daily words, colours and streak rules as the
+website, but dressed up as an old DOS program that fills the whole terminal;
+`ssh/parity_test.go` runs the JavaScript next to the Go code to keep it that way.
+
+Players are recognised by their SSH key and their progress is kept on the server, in one
+file per player named after a hash of that key. People without a key play as a guest.
+Results are separate from the website: they don't count towards its statistics. The menu
+has a visitor counter; it counts visits, not people, and is just a number in a file.
+
+```sh
+cd ssh && go run .             # then: ssh -p 2222 localhost
+cd ssh && go test ./...
+ssh/deploy.sh pi@192.168.x.x   # build it here, start it on a Raspberry Pi or server with Docker
+```
+
+It only offers the game: no shell, commands, file transfer or port forwarding. What one
+client can use is limited in `ssh/main.go`, what the whole thing can use in
+`ssh/compose.yml`. The container has no privileges and `ssh/seccomp.json` lists the few
+system calls it may use; connecting to anything isn't one of them. Everything lives in
+`/opt/woordje-ssh` on the server; back up `data/`, since losing the host key gives every
+returning player a scary warning.
+
+To run it on port 22, first move the server's own SSH login to another port:
+`ssh/deploy.sh ssh://root@server:2222 22`.

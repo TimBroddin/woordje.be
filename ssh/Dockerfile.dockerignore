@@ -1,0 +1,6 @@
+# Only what the image needs; keeps .env files and node_modules out of the build
+*
+!ssh/*.go
+!ssh/go.mod
+!ssh/go.sum
+!data/woorden.json
