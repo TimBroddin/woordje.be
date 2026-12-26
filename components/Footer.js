@@ -180,6 +180,12 @@ const Footer = ({ gameId, wordLength: propWordLength }) => {
             {translations.alternate_title}
           </a>
         </p>
+        <p>
+          Nerd? 🤓 Speel in je terminal:{" "}
+          <code className="px-1.5 py-0.5 bg-[var(--muted)] rounded-md font-mono text-xs font-bold text-[var(--foreground)] whitespace-nowrap select-all">
+            ssh ssh.woordje.be
+          </code>
+        </p>
       </div>
     </footer>
   );
